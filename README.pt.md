@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-talk-hero-en-dark.webp">
-  <img src="docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="Laço de voz do dsh-talk: o microfone do compositor grava (o VAD encerra a tomada) e a transcrição volta ao compositor; após o turno do agente, speak() lê a resposta com piper / edge-tts / a voz do navegador, exporta o áudio local e devolve seu audioPath, e sua voz interrompe a reprodução">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="Laço de voz do dsh-talk: o microfone do compositor grava (o VAD encerra a tomada) e a transcrição volta ao compositor; após o turno do agente, speak() lê a resposta com piper / edge-tts / a voz do navegador, exporta o áudio local e devolve seu audioPath, e sua voz interrompe a reprodução">
 </picture>
 
 # dsh-talk
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-talk
 , `dsh-talk` acrescenta as duas metades da voz ao DeepSeek Harness. Na entrada, o botão de microfone ao lado do compositor grava, e o Web Speech do navegador, um servidor HTTP FunASR ou um `whisper.cpp` local transformam o áudio em texto que preenche o rascunho ou o envia. Na saída, o agente chama a ferramenta `speak` e a voz do navegador, o `edge-tts` ou o `piper` transformam o texto em som. Fim de turno, aprovações pendentes e erros podem ser anunciados automaticamente, e no momento em que você começa a falar a reprodução atual para — não é necessária nenhuma conta na nuvem e os motores locais podem funcionar totalmente offline.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-talk-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-talk-flow-v5-light.svg" width="100%" alt="Laço de voz bidirecional do dsh-talk: a tomada do navegador (microfone, MediaRecorder + VAD) cruza o portão talk/transcribe para a escada de motores do host (FunASR → whisper.cpp → Web Speech do navegador) e a transcrição volta como rascunho; a dobradiça agent turn entrega a mensagem a speak() e aos três eventos de anúncio; a escada TTS espelhada (piper → edge-tts → voz do navegador) grava o cache e o diretório de exportação limitado, e a reprodução volta por talk/audio; o trilho de interrupção fecha o laço à esquerda e a escrita de ajustes corre por baixo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-flow-v5-light.svg" width="100%" alt="Laço de voz bidirecional do dsh-talk: a tomada do navegador (microfone, MediaRecorder + VAD) cruza o portão talk/transcribe para a escada de motores do host (FunASR → whisper.cpp → Web Speech do navegador) e a transcrição volta como rascunho; a dobradiça agent turn entrega a mensagem a speak() e aos três eventos de anúncio; a escada TTS espelhada (piper → edge-tts → voz do navegador) grava o cache e o diretório de exportação limitado, e a reprodução volta por talk/audio; o trilho de interrupção fecha o laço à esquerda e a escrita de ajustes corre por baixo">
 </picture>
 
-![dsh-talk: execução real de terminal](docs/assets/dsh-talk-demo.gif)
+![dsh-talk: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

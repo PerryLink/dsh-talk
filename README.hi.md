@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-talk-hero-en-dark.webp">
-  <img src="docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="dsh-talk वॉइस लूप: कंपोज़र माइक रिकॉर्ड करता है (VAD टेक समाप्त करता है) और ट्रांसक्रिप्ट कंपोज़र में लौटता है; एजेंट टर्न के बाद speak() उत्तर को piper / edge-tts / ब्राउज़र वॉइस से पढ़ता है, स्थानीय रूप से बना ऑडियो एक्सपोर्ट करके उसका audioPath देता है, और आपकी आवाज़ प्लेबैक रोक देती है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="dsh-talk वॉइस लूप: कंपोज़र माइक रिकॉर्ड करता है (VAD टेक समाप्त करता है) और ट्रांसक्रिप्ट कंपोज़र में लौटता है; एजेंट टर्न के बाद speak() उत्तर को piper / edge-tts / ब्राउज़र वॉइस से पढ़ता है, स्थानीय रूप से बना ऑडियो एक्सपोर्ट करके उसका audioPath देता है, और आपकी आवाज़ प्लेबैक रोक देती है">
 </picture>
 
 # dsh-talk
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-talk
 , `dsh-talk` DeepSeek Harness में आवाज़ के दोनों सिरे जोड़ता है। इनपुट की ओर, कंपोज़र के पास का माइक बटन रिकॉर्ड करता है, और ब्राउज़र का Web Speech, कोई FunASR HTTP सर्वर या लोकल `whisper.cpp` उस ऑडियो को टेक्स्ट बनाता है जो ड्राफ़्ट भरता है या सीधे सबमिट करता है। आउटपुट की ओर, एजेंट `speak` टूल कॉल करता है और ब्राउज़र वॉइस, `edge-tts` या `piper` टेक्स्ट को आवाज़ बनाते हैं। टर्न पूरा होना, लंबित अनुमोदन और त्रुटियाँ अपने आप बोलकर बताई जा सकती हैं, और जैसे ही आप बोलना शुरू करते हैं चालू प्लेबैक रुक जाता है — किसी क्लाउड खाते की ज़रूरत नहीं, और लोकल इंजन पूरी तरह ऑफ़लाइन चल सकते हैं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-talk-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-talk-flow-v5-light.svg" width="100%" alt="dsh-talk दो-तरफ़ा वॉइस लूप: ब्राउज़र की टेक (माइक, MediaRecorder + VAD) talk/transcribe द्वार से होस्ट इंजन सीढ़ी (FunASR → whisper.cpp → ब्राउज़र Web Speech) में जाती है और ट्रांसक्रिप्ट ड्राफ़्ट के रूप में लौटती है; agent turn हिंज संदेश को speak() और तीन घटना-घोषणाओं तक पहुँचाता है; समानांतर TTS सीढ़ी (piper → edge-tts → ब्राउज़र वॉइस) कैश और सीमित एक्सपोर्ट निर्देशिका लिखती है, और प्लेबैक talk/audio से लौटता है; बाएँ किनारे का interrupt रेल लूप बंद करता है और नीचे सेटिंग्स राइट-बैक चलता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-flow-v5-light.svg" width="100%" alt="dsh-talk दो-तरफ़ा वॉइस लूप: ब्राउज़र की टेक (माइक, MediaRecorder + VAD) talk/transcribe द्वार से होस्ट इंजन सीढ़ी (FunASR → whisper.cpp → ब्राउज़र Web Speech) में जाती है और ट्रांसक्रिप्ट ड्राफ़्ट के रूप में लौटती है; agent turn हिंज संदेश को speak() और तीन घटना-घोषणाओं तक पहुँचाता है; समानांतर TTS सीढ़ी (piper → edge-tts → ब्राउज़र वॉइस) कैश और सीमित एक्सपोर्ट निर्देशिका लिखती है, और प्लेबैक talk/audio से लौटता है; बाएँ किनारे का interrupt रेल लूप बंद करता है और नीचे सेटिंग्स राइट-बैक चलता है">
 </picture>
 
-![dsh-talk का असली टर्मिनल रन](docs/assets/dsh-talk-demo.gif)
+![dsh-talk का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

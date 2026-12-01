@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-talk-hero-en-dark.webp">
-  <img src="docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="dsh-talk voice loop: the composer mic records (VAD ends the take) and the transcript lands back in the composer; after the agent turn speak() reads the answer through piper / edge-tts / the browser voice, exports the locally synthesized audio and returns its audioPath, and your voice interrupts playback">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="dsh-talk voice loop: the composer mic records (VAD ends the take) and the transcript lands back in the composer; after the agent turn speak() reads the answer through piper / edge-tts / the browser voice, exports the locally synthesized audio and returns its audioPath, and your voice interrupts playback">
 </picture>
 
 # dsh-talk
@@ -43,8 +43,8 @@ dsh plugin --profile <name> add dsh-talk
 , `dsh-talk` adds both halves of voice to DeepSeek Harness. On the input side, the mic button next to the composer records, and the browser's Web Speech, a FunASR HTTP server, or a local `whisper.cpp` turns the audio into text that fills the draft or submits it. On the output side, the agent calls the `speak` tool and the browser voice, `edge-tts`, or `piper` turns the text into sound. Turn completion, pending approvals, and errors can be announced automatically, and the moment you start talking the current playback stops — no cloud account is required and local engines can run fully offline.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-talk-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-talk-flow-v5-light.svg" width="100%" alt="dsh-talk two-way voice loop: the browser take (mic, MediaRecorder + VAD) crosses the talk/transcribe gate into the host engine ladder (FunASR → whisper.cpp → browser Web Speech) and the transcript returns as a draft; the agent turn hinge hands the message to speak() and the three announcement events; the mirror TTS ladder (piper → edge-tts → browser voice) writes the cache and the bounded export directory, and playback crosses back through talk/audio; the interrupt rail closes the loop on the left, the settings write-back runs underneath">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-flow-v5-light.svg" width="100%" alt="dsh-talk two-way voice loop: the browser take (mic, MediaRecorder + VAD) crosses the talk/transcribe gate into the host engine ladder (FunASR → whisper.cpp → browser Web Speech) and the transcript returns as a draft; the agent turn hinge hands the message to speak() and the three announcement events; the mirror TTS ladder (piper → edge-tts → browser voice) writes the cache and the bounded export directory, and playback crosses back through talk/audio; the interrupt rail closes the loop on the left, the settings write-back runs underneath">
 </picture>
 
 *Structure: one browser / host seam and two opposite channels — speech in crosses `talk/transcribe` into the host engine ladder (FunASR → whisper.cpp → browser Web Speech) and the transcript returns as a draft; the `agent turn` hinge hands it to `speak()` and the three announcement events; speech out runs the TTS ladder (piper → edge-tts → browser voice) into the audio cache and the bounded export directory, then back to playback through `talk/audio`; the interrupt rail closes the loop on the left and the settings write-back runs underneath.*
@@ -152,7 +152,7 @@ browser                                host
 
 ### Examples
 
-![dsh-talk: real terminal run](docs/assets/dsh-talk-demo.gif)
+![dsh-talk: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
