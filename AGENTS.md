@@ -26,13 +26,17 @@ Standalone DeepSeek Harness plugin repository (`dsh-talk`). Development follows 
 - **Effect-owning lifecycles.** Every registration (service, tool, projection, listeners) rides the plugin fiber; client registrations ride the client plugin fiber and `$mount` owns the Remote namespace.
 - **No hardcoded tunables.** Every knob is a validated `Config` field documented in `cordis.patch.yml` and the five READMEs.
 
-## Build
+## Commands
 
 `typescript` + `tsdown` are regular `dependencies` (the git channel's `prepare` builds with production dependencies alone). `scripts/prepare.mjs` is the single build entry (tsc declarations → `lib/types`, tsdown bundles → `lib/index.js` + `lib/typert.host.js` + `lib/client.js`). The client bundle follows the shell's ModuleLoader handshake (`window.__ModuleLoader__.load({ id: 'dsh-talk', factory })`) with platform modules external; zod is inlined into both halves.
 
-## Checks
+## Gate
 
 `pnpm run typecheck && pnpm run typecheck:ci && pnpm test && pnpm run build && pnpm run verify:self-contained && pnpm run verify:artifacts && pnpm run check:lockfile && pnpm pack`. The plain `typecheck` resolves the local checkout through tsconfig `paths`; `typecheck:ci` resolves the npm-published `0.1.7-rc.2` faces (the line the dev/test pins carry) — keep both green.
+
+## Release
+
+Tag `v<x.y.z>`; `.github/workflows/release.yml` re-runs the gate, publishes to npm with provenance, and creates the GitHub Release from the stamped `CHANGELOG.md` section.
 
 ## Docs
 
