@@ -7,13 +7,13 @@
 
 # dsh-talk
 
-Current version `0.3.32`.
+Current version `0.3.33`.
 
 **Press the mic and speak; the reply is spoken back — and the moment you start talking, playback stops.**
 
 The voice-first session loop for DeepSeek Harness: speech becomes composer text, the, `speak` tool reads replies aloud, turn completion / pending approvals / errors are announced, and every engine can stay on your own machine.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

@@ -11,7 +11,7 @@
 
 DeepSeek Harness के लिए voice-first सेशन लूप: बोली कंपोज़र टेक्स्ट बनती है, `speak` टूल जवाब पढ़कर सुनाता है, टर्न पूरा होना / लंबित अनुमोदन / त्रुटियाँ बोलकर बताई जाती हैं, और सभी इंजन आपकी अपनी मशीन पर ही रह सकते हैं।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
