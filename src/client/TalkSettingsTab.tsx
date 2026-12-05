@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState, type ReactNode } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { TalkSettingsInput, TalkSettingsResult, TalkStatus } from '../wire.ts'
 
 /** Registration-side injected face: the settings RPCs (RemoteResult unwrapped). */

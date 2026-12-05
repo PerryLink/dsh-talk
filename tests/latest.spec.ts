@@ -8,6 +8,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
+import { createSession } from './create-session.ts'
 import { mountHarness, SessionId, withKnownSpeechVocabulary } from './harness.ts'
 
 const BROWSER = { tts: { engine: 'browser' } }
@@ -28,7 +29,7 @@ describe('talk/latest', () => {
   it('keys the record by session, so one session never reads another session\u2019s utterance', async () => {
     const harness = await mountHarness(BROWSER)
     const first = harness.session
-    const second = harness.ctx.sessions.create(SessionId('dsh-talk-second'))
+    const second = createSession(harness.ctx, SessionId('dsh-talk-second'))
 
     await harness.service.speak('first session utterance', { reason: 'speak-tool', session: first })
     const afterFirst = harness.service.latest(String(first.id))
@@ -55,7 +56,7 @@ describe('talk/latest', () => {
 
   it('reports the log gate per session: skipped by default, appended once the vocabulary is known', async () => {
     const harness = await mountHarness(BROWSER)
-    const other = harness.ctx.sessions.create(SessionId('dsh-talk-third'))
+    const other = createSession(harness.ctx, SessionId('dsh-talk-third'))
 
     await harness.service.speak('unloggable', { reason: 'speak-tool', session: harness.session })
     const skipped = harness.service.latest(String(harness.session.id))

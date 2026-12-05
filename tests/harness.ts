@@ -15,8 +15,8 @@ import { mkdtempSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { KNOWN_SESSION_EVENT_TYPES } from '@deepseek-ai/dsh-session'
-import SessionStore, { SessionId, type Session } from '@deepseek-ai/dsh-session'
+import { KNOWN_SESSION_EVENT_TYPES, SessionId, type Session } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import {
   SubprocessRuntime,
   type SubprocessCollectedOutputs,
@@ -26,10 +26,11 @@ import {
   type SubprocessSpawnSpec,
 } from '@deepseek-ai/dsh-subprocess'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import { SPEECH_EVENT } from '../src/speech.ts'
 import type { TalkService } from '../src/service.ts'
+import { createSession } from './create-session.ts'
 
 /** A subprocess provider whose spawns answer from scripted stdout/exit facts. */
 export class FakeSubprocessRuntime extends SubprocessRuntime {
@@ -181,13 +182,14 @@ export async function mountHarness(config: Record<string, unknown> = {}): Promis
   // assert that degradation and the outcome table that records it. A spec
   // about the appended payload opts in explicitly through
   // `withKnownSpeechVocabulary`.
-  const session = ctx.sessions.create(SessionId('dsh-talk-harness'))
+  const session = createSession(ctx, SessionId('dsh-talk-harness'))
   session.append('turn/start', { turn: 1 })
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined } as never)
   await ctx.plugin(ToolRuntime)
-  // 0.2.2 moved raw batch execution behind a pluggable executor: mounting the
-  // tool runtime alone leaves ctx.tools.execute() without a provider.
-  await ctx.plugin(NativeToolExecutor)
+  // 0.2.2 moved raw batch execution behind a pluggable executor; 0.2.3
+  // renamed the native provider package. Mounting the tool runtime alone
+  // leaves ctx.tools.execute() without a provider.
+  await ctx.plugin(NativeToolRegistry)
   // Direct construction binds the registry's own `session/event` listener to
   // THIS context; `ctx.plugin()` would mount it on a child scope whose
   // listener never sees root-emitted session events (production resolves the

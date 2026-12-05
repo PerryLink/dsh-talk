@@ -11,19 +11,23 @@
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import { resolveConfig } from '../src/config.ts'
+import { createSession } from './create-session.ts'
 import { FakeSubprocessRuntime, makeAgent, mountHarness } from './harness.ts'
 
 async function mount(config: Record<string, unknown> = {}) {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
-  const session = ctx.sessions.create(SessionId('dsh-talk-lifecycle'))
+  const session = createSession(ctx, SessionId('dsh-talk-lifecycle'))
   session.append('turn/start', { turn: 1 })
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined } as never)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(SessionProjectionRegistry)
   new FakeSubprocessRuntime(ctx)
   const plugin = await import('../src/index.ts')
@@ -78,7 +82,7 @@ describe('fiber disposal', () => {
     const config = { tts: { engine: 'browser' } }
     const harness = await mount(config)
     const plugin = await import('../src/index.ts')
-    const speakRows = (): number => harness.ctx.tools.schemas().filter(entry => entry.name === 'speak').length
+    const speakRows = (): number => harness.ctx.tools.getAll().filter(entry => entry.name === 'speak').length
     try {
       for (const cycle of [1, 2]) {
         await harness.pluginFiber.dispose()
@@ -105,7 +109,7 @@ describe('speak tool three interfaces', () => {
   it('keeps the model schema, canonical value, and content blocks stable', async () => {
     const harness = await mountHarness()
     try {
-      const schema = harness.ctx.tools.schemas().find(entry => entry.name === 'speak')
+      const schema = harness.ctx.tools.getAll().find(entry => entry.name === 'speak')
       expect(schema).toBeDefined()
       expect(schema!.parameters).toMatchObject({
         type: 'object',

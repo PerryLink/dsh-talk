@@ -17,7 +17,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { ToolCallId as CallId } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { buildSessionHeader, checkSessionLog, SessionId } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, resolve, sep } from 'node:path'
@@ -34,6 +35,32 @@ const SYNTH_BYTES = 'ID3-loader-runner-audio'
 
 const configPath = resolve(configArgument)
 const configRequire = createRequire(resolve(import.meta.dirname, '../package.json'))
+
+/**
+ * Create a store-owned session from array-backed data, preserving the removed
+ * synchronous store-create contract (synchronous return, `session/created`
+ * announced). The effect releases the store entry and the data on unload.
+ * @param {import('@deepseek-ai/cordis').Context} ctx - context owning the store.
+ * @param {import('@deepseek-ai/dsh-session').SessionId} id - explicit session id.
+ */
+function createSession(ctx, id) {
+  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'))
+  const session = ctx.sessions.prepare(data, { mode: 'create' })
+  ctx.effect(function* () {
+    const detach = ctx.sessions.enter(session)
+    try {
+      ctx.sessions.announce(session)
+    } catch (error) {
+      detach()
+      throw error
+    }
+    yield async () => {
+      await data.close()
+      detach()
+    }
+  }, 'loader-runner: createSession')
+  return session
+}
 
 const ctx = new Context()
 try {
@@ -83,7 +110,7 @@ try {
   if (ctx.get('talk') === undefined) {
     throw new Error('Loader composition: talk service is missing from the context')
   }
-  const session = ctx.sessions.create(SessionId('dsh-talk-loader-runner'))
+  const session = createSession(ctx, SessionId('dsh-talk-loader-runner'))
   const agent = /** @type {any} */ ({
     id: session.id,
     options: {},
@@ -122,7 +149,7 @@ try {
 
   const summary = {
     service: 'talk',
-    tools: ctx.tools.schemas().map(schema => schema.name),
+    tools: ctx.tools.getAll().map(tool => tool.name),
     spoken: value.spoken,
     engine: value.engine,
   }

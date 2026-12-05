@@ -44,7 +44,7 @@ export type { TalkSettingsTabInjected, TalkSettingsTabProps } from './TalkSettin
 export type { TalkLocaleKey } from './locales.ts'
 export { foldMic, initMic, clampRecordSeconds, type MicEvent, type MicPhase, type MicViewModel } from './present.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Voice-loop settings copy. */
     'settings.talk': TalkLocaleKey

@@ -24,12 +24,18 @@ const builtUrl = pathToFileURL(builtEntry).href
 /** One cordis.yml: real service rows, then the plugin row with optional config. */
 function configFor(pluginRow: string, configLines: string[] = []): string {
   return [
-    "- name: '@deepseek-ai/dsh-session'",
+    '- id: session',
+    "  name: '@deepseek-ai/dsh-session-store'",
+    '- id: session-data-persisted',
+    "  name: '@deepseek-ai/dsh-session-data-persisted'",
+    '- id: session-projection',
+    "  name: '@deepseek-ai/dsh-session-projection'",
     "- name: '@deepseek-ai/dsh-system-prompt'",
     "- name: '@deepseek-ai/dsh-tools'",
-    // 0.2.2 moved raw batch execution behind a pluggable executor; without this
-    // row the tools runtime has no provider for ctx.tools.execute().
-    "- name: '@deepseek-ai/dsh-tool-executor-native'",
+    // 0.2.2 moved raw batch execution behind a pluggable executor; 0.2.3
+    // renamed the native provider package. Without this row the tools runtime
+    // has no provider for ctx.tools.execute().
+    "- name: '@deepseek-ai/dsh-tool-registry-native'",
     `- name: ${JSON.stringify(pluginRow)}`,
     ...(configLines.length > 0 ? ['  config:', ...configLines.map(line => `    ${line}`)] : []),
     '',

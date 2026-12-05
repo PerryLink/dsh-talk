@@ -34,7 +34,7 @@ export type { DshTalkSpeechEvent, SpeechReason, SpeechTtsEngine } from './vocabu
 /** The speech session event type. */
 export const SPEECH_EVENT = 'dsh-talk/speech' as const
 
-declare module '@deepseek-ai/dsh-session' {
+declare module '@deepseek-ai/dsh-session/types' {
   interface SessionEventMap {
     'dsh-talk/speech': DshTalkSpeechEvent
   }
