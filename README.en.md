@@ -7,7 +7,7 @@
 
 # dsh-talk
 
-Current version `0.3.33`.
+Current version `0.3.34`.
 
 **Press the mic and speak; the reply is spoken back — and the moment you start talking, playback stops.**
 
