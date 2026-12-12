@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { SessionId } from '@deepseek-ai/dsh-session'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
@@ -23,6 +24,7 @@ import { FakeSubprocessRuntime, makeAgent, mountHarness } from './harness.ts'
 async function mount(config: Record<string, unknown> = {}) {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   const session = createSession(ctx, SessionId('dsh-talk-lifecycle'))
   session.append('turn/start', { turn: 1 })
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined } as never)

@@ -42,6 +42,9 @@
       "@deepseek-ai/dsh-session/types": [
         "../../../../deepseek-harness/packages/core/session/lib/types/types.d.ts"
       ],
+      "@deepseek-ai/dsh-session-data": [
+        "../../../../deepseek-harness/packages/core/session-data/lib/types/index.d.ts"
+      ],
       "@deepseek-ai/dsh-subprocess": [
         "../../../../deepseek-harness/packages/subprocess/subprocess/lib/types/index.d.ts"
       ],

@@ -16,6 +16,7 @@ import { writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { KNOWN_SESSION_EVENT_TYPES, SessionId, type Session } from '@deepseek-ai/dsh-session'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import {
   SubprocessRuntime,
@@ -177,6 +178,9 @@ export async function withKnownSpeechVocabulary(body: () => Promise<void> | void
 export async function mountHarness(config: Record<string, unknown> = {}): Promise<Harness> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  // 0.3: array data binds the creating `sessionData` service and the
+  // projection registry injects it; mount the provider before both.
+  await ctx.plugin(PersistedSessionDataService)
   // The installed peers do not know out-of-repo plugin event types, so the
   // gate correctly SKIPS every speech append here — the integration specs
   // assert that degradation and the outcome table that records it. A spec

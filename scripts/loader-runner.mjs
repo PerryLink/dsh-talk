@@ -44,7 +44,10 @@ const configRequire = createRequire(resolve(import.meta.dirname, '../package.jso
  * @param {import('@deepseek-ai/dsh-session').SessionId} id - explicit session id.
  */
 function createSession(ctx, id) {
-  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'))
+  // 0.3: array data binds the `sessionData` service the composition mounts.
+  const sessionData = ctx.get('sessionData')
+  if (sessionData === undefined) throw new Error('Loader composition: sessionData service is missing')
+  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'), sessionData)
   const session = ctx.sessions.prepare(data, { mode: 'create' })
   ctx.effect(function* () {
     const detach = ctx.sessions.enter(session)
