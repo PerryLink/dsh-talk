@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="dsh-talk वॉइस लूप: कंपोज़र माइक रिकॉर्ड करता है (VAD टेक समाप्त करता है) और ट्रांसक्रिप्ट कंपोज़र में लौटता है; एजेंट टर्न के बाद speak() उत्तर को piper / edge-tts / ब्राउज़र वॉइस से पढ़ता है, स्थानीय रूप से बना ऑडियो एक्सपोर्ट करके उसका audioPath देता है, और आपकी आवाज़ प्लेबैक रोक देती है">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-plugins-tab-real.png" width="100%" alt="DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-talk द्वारा Plugins पेज पर पंजीकृत Talk टैब, जिसमें स्पीच-टू-टेक्स्ट / टेक्स्ट-टू-स्पीच इंजन चयन, भाषा, घोषणा स्विच और Save बटन हैं">
 </picture>
+
+*DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-talk द्वारा पंजीकृत Talk सेटिंग्स टैब (Plugins → Talk; 1440×900, dsh-v0.3.0-rc.1, 2026-12-13 को कैप्चर)।*
 
 # dsh-talk
 
@@ -47,7 +48,7 @@ dsh plugin --profile <name> add dsh-talk
 
 ![dsh-talk का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
 
-*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं); ऊपर का hero PNG DSH Web UI का वास्तविक स्क्रीनशॉट है।*
 
 *संरचना: एक ब्राउज़र / होस्ट सीमा और दो विपरीत चैनल — बोली जाने वाली आवाज़ `talk/transcribe` से होस्ट इंजन सीढ़ी (FunASR → whisper.cpp → ब्राउज़र Web Speech) में जाती है और ट्रांसक्रिप्ट ड्राफ़्ट के रूप में लौटती है; बीच का `agent turn` हिंज उसे `speak()` और तीन घटना-घोषणाओं तक पहुँचाता है; आउटपुट TTS सीढ़ी (piper → edge-tts → ब्राउज़र वॉइस) से कैश और सीमित एक्सपोर्ट निर्देशिका तक जाता है, फिर `talk/audio` से प्लेबैक पर लौटता है; बाएँ किनारे का interrupt रेल लूप बंद करता है और नीचे सेटिंग्स राइट-बैक चलता है।*
 
@@ -369,7 +370,7 @@ pnpm run check:readmes          # पाँच भाषाओं के README 
 pnpm pack           # प्रकाशित tarball
 ```
 
-README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनती हैं (hero के लिए Python + Pillow, संरचना-चित्र के लिए हाथ से लिखा SVG): `docs/assets/dsh-talk-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-talk-flow-v5-{light,dark}.svg`, दोबारा चलाना सुरक्षित है।
+README की तस्वीरों के दो हिस्से हैं: hero बैनर `docs/assets/dsh-talk-plugins-tab-real.png` DSH Web UI का वास्तविक 1440×900 स्क्रीनशॉट है (dsh-v0.3.0-rc.1), जिसका कैप्चर कमांड और सिलेक्टर [`capture.json`](capture.json) में दर्ज है; संरचना-चित्र अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप में बनता है (हाथ से लिखा SVG)। `python scripts/gen-readme-assets.py` अब भी पुराने सिंथेटिक hero `docs/assets/dsh-talk-hero-{zh,en}-{light,dark}.webp` और संरचना-चित्र `docs/assets/dsh-talk-flow-v5-{light,dark}.svg` लिखता है; पुराने सिंथेटिक hero WebP `docs/assets/` में बने रहते हैं, पर README अब उन्हें संदर्भित नहीं करते।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `voice`, `speech`, `tts`, `stt`, `speech-to-text`, `text-to-speech`, `microphone`
 

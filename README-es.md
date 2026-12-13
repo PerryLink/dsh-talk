@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-en-light.webp" width="100%" alt="Bucle de voz de dsh-talk: el micrófono del compositor graba (el VAD cierra la toma) y la transcripción vuelve al compositor; tras el turno del agente, speak() lee la respuesta con piper / edge-tts / la voz del navegador, exporta el audio local y devuelve su audioPath, y tu voz interrumpe la reproducción">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-plugins-tab-real.png" width="100%" alt="Captura de pantalla real de la DSH Web UI: la pestaña Talk que registra dsh-talk en la página Plugins, con los selectores de motor de voz a texto / texto a voz, el idioma, los interruptores de anuncios y el botón Guardar">
 </picture>
+
+*Captura de pantalla real de la DSH Web UI: la pestaña de ajustes Talk registrada por dsh-talk (Plugins → Talk; 1440×900, dsh-v0.3.0-rc.1, capturada el 2026-12-13).*
 
 # dsh-talk
 
@@ -47,7 +48,7 @@ dsh plugin --profile <name> add dsh-talk
 
 ![dsh-talk: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
 
-*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla); el PNG del banner superior sí es una captura de pantalla real de la DSH Web UI.*
 
 *Estructura: una frontera navegador / host y dos canales opuestos — la voz de entrada cruza `talk/transcribe` hacia la escalera de motores del host (FunASR → whisper.cpp → Web Speech del navegador) y la transcripción vuelve como borrador; la bisagra `agent turn` la entrega a `speak()` y a los tres eventos de anuncio; la salida recorre la escalera TTS (piper → edge-tts → voz del navegador) hasta la caché y el directorio de exportación acotado, y vuelve a la reproducción por `talk/audio`; el raíl de interrupción cierra el bucle a la izquierda y la escritura de ajustes corre por debajo.*
 
@@ -369,7 +370,7 @@ pnpm run check:readmes          # consistencia de los README en cinco idiomas
 pnpm pack           # el tarball publicado
 ```
 
-Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow para el hero, SVG escrito a mano para el mapa de estructura): `docs/assets/dsh-talk-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-talk-flow-v5-{light,dark}.svg`, y se puede volver a ejecutar sin riesgo.
+Las imágenes del README tienen dos partes: el banner `docs/assets/dsh-talk-plugins-tab-real.png` es una captura de pantalla real de la DSH Web UI en dsh-v0.3.0-rc.1 (1440×900), con su comando de captura y su selector registrados en [`capture.json`](capture.json); el mapa de estructura sigue generándose programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano). `python scripts/gen-readme-assets.py` sigue escribiendo los banners sintéticos antiguos `docs/assets/dsh-talk-hero-{zh,en}-{light,dark}.webp` y los mapas `docs/assets/dsh-talk-flow-v5-{light,dark}.svg`; los banners sintéticos permanecen en `docs/assets/` pero los README ya no los referencian.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `voice`, `speech`, `tts`, `stt`, `speech-to-text`, `text-to-speech`, `microphone`
 

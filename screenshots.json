@@ -1,16 +1,71 @@
 [
   {
-    "path": "docs/assets/dsh-talk-hero.png",
+    "path": "docs/assets/dsh-talk-plugins-tab-real.png",
     "kind": "hero",
-    "alt": "dsh-talk terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-talk test run; 108 tests passed.",
-    "illustrative": true
+    "alt": "Real screenshot of the DSH Web UI: the Talk settings tab registered by dsh-talk on the Plugins page (speech-to-text/text-to-speech engine selectors, language, announcement switches, Save button)",
+    "caption": "Real screenshot of the DSH Web UI: the Talk settings tab registered by dsh-talk (Plugins → Talk; 1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).",
+    "real": true,
+    "illustrative": false,
+    "capturedAt": "2026-12-13",
+    "dshVersion": "dsh-v0.3.0-rc.1",
+    "viewport": "1440x900",
+    "sha256": "68e6ffcab6678fdffeaa12ccdbaa867e5e7a9d70dd968493f8ad7f1b904c8894",
+    "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3145",
+    "selector": "[data-dsh-talk-settings]",
+    "notes": "The Plugins page lists the plugin-contributed 'Talk' tab (id talk) next to Installed; opening it renders the settings form only after the talk/status Remote call returns. capture.json records the full assertion list."
   },
   {
     "path": "docs/assets/dsh-talk-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-talk terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "illustrative": true
+    "real": false,
+    "illustrative": true,
+    "notes": "Synthetic animation rendered from real command output; it is not a screenshot. The hero PNG above is a real DSH Web UI screenshot."
+  },
+  {
+    "path": "docs/assets/dsh-talk-hero.png",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-talk hero",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-talk-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-talk banner (zh, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-talk-hero-zh-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-talk banner (zh, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-talk-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-talk banner (en, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-talk-hero-en-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-talk banner (en, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
   }
 ]

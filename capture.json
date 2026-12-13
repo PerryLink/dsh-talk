@@ -1,18 +1,42 @@
 {
   "schema": "dsh-capture/v1",
   "repository": "dsh-talk",
-  "storyboard": [
-    "$ pnpm test"
-  ],
-  "commands": [
-    "pnpm test"
-  ],
-  "renderer": "plugins/_archive/growth/2026-10-17/asset-tools/render.mjs",
-  "size": {
-    "hero": "1280x720",
-    "gif": "960x540",
-    "gifSeconds": 4
+  "real": true,
+  "capturedAt": "2026-12-13",
+  "dshVersion": "dsh-v0.3.0-rc.1 (UI build 0.3.0-rc.1-bb6cdc3-dirty)",
+  "environment": {
+    "hostCheckout": "/home/yy/deepseek-harness (read-only; CLI run through node --import tsx/esm apps/cli/src/bin.ts)",
+    "dshHome": "fresh isolated mktemp profile under /tmp (not the user's DSH_HOME)",
+    "profile": "web",
+    "install": "dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-talk",
+    "server": "dsh web --no-open --port 3145",
+    "browser": "Playwright Chromium headless, viewport 1440x900, deviceScaleFactor 1, --no-sandbox",
+    "network": "no model credentials configured; the capture never sends a prompt"
   },
-  "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "commands": [
+    "DSH_HOME=<isolated> dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-talk",
+    "DSH_HOME=<isolated> dsh web --no-open --port 3145",
+    "playwright: goto <token URL> -> Plugins -> tab 'Talk' (plugins.tab, id 'talk') -> screenshot"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/assets/dsh-talk-plugins-tab-real.png",
+      "kind": "hero",
+      "surface": "Plugins page -> plugin-registered 'Talk' tab (plugins.tab, id talk)",
+      "size": "1440x900",
+      "bytes": 53080,
+      "sha256": "68e6ffcab6678fdffeaa12ccdbaa867e5e7a9d70dd968493f8ad7f1b904c8894",
+      "selector": "[data-dsh-talk-settings]",
+      "assertions": [
+        "the Plugins page tab strip renders the plugin-registered tab 'Talk' next to the host's 'Installed' tab, and the Talk tab is aria-selected=true with id _r_t_-talk",
+        "[data-dsh-talk-settings] is rendered; the component returns null until the talk/status Remote RPC resolves, so the rendered form proves the Remote namespace mounted and answered",
+        "the form renders the two engine selects with their real option sets (Speech-to-text: auto/web/funasr/whisper; Text-to-speech: auto/browser/edge-tts/piper), both resolved to 'auto'",
+        "the language text input reads 'auto', all five announcement/interrupt checkboxes are checked, and the locale-labelled 'Save settings' button is present",
+        "the form's bounding box is 560x340 at (380,162) and lies fully inside the 1440x900 viewport",
+        "no [data-slot-error] element rendered, and no console errors or page errors were raised"
+      ]
+    }
+  ],
+  "blockedSurfaces": [],
+  "notes": "The hero is a real framebuffer capture of the running DSH Web UI at 1440x900 (no mockup rendering, no DOM/CSS overrides). The plugin-registered Talk tab is the client half's settings surface: the id is 'talk', the label comes from the settings.talk locale, and the body only paints after the talk/status call returns. The separate composer microphone button (conversation.input.left) is a hardware-microphone surface and is not part of this capture. The old synthetic hero WebPs and the illustrative terminal demo GIF remain in docs/assets/ but are no longer referenced by the READMEs."
 }

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.39] - 2026-12-13
+
+### Changed
+
+- **The README hero is now a real DSH Web UI screenshot.** `docs/assets/dsh-talk-plugins-tab-real.png` is a 1440×900 screenshot captured on `dsh-v0.3.0-rc.1` (2026-12-13) from a fresh isolated profile: the Plugins page with the plugin-registered **Talk** settings tab open — the speech-to-text and text-to-speech engine selectors (both `auto`), the language field, the five announcement/interrupt checkboxes, and the Save button, rendered only after the `talk/status` Remote call answers. All five READMEs reference it and label it as a real screenshot; the old synthetic hero WebPs and the illustrative terminal demo GIF stay in `docs/assets/`, but the hero WebPs are no longer referenced. `screenshots.json` and `capture.json` now record `real: true`, the capture commands, the Playwright selector, and the rendered assertions. No code/API change.
+
 ## [0.3.38] - 2026-12-13
 
 ### Changed
