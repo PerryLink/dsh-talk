@@ -1,6 +1,6 @@
 {
   "name": "dsh-talk",
-  "version": "0.3.36",
+  "version": "0.3.37",
   "description": "Voice-first session loop for DeepSeek Harness: a composer microphone button with browser/local speech-to-text (Web Speech, FunASR, whisper.cpp), a speak tool for text-to-speech replies (browser, edge-tts, piper), event announcements with mute, and speak-to-interrupt.",
   "repository": {
     "type": "git",
@@ -38,10 +38,10 @@
     "SECURITY.md",
     "THIRD_PARTY_NOTICES.md",
     "README.md",
-    "README.en.md",
-    "README.es.md",
-    "README.pt.md",
-    "README.hi.md",
+    "README-en.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-hi.md",
     "docs/assets/*",
     "LICENSE",
     "locale/*.json",
