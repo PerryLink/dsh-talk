@@ -8,6 +8,8 @@
 
 # dsh-talk
 
+Versão atual `0.3.39`.
+
 **Pressione o microfone e fale; a resposta é lida em voz alta — e no momento em que você começa a falar, a reprodução para.**
 
 O laço de sessão voice-first para o DeepSeek Harness: a fala vira texto do compositor, a ferramenta, `speak` lê as respostas, fim de turno, aprovações pendentes e erros são anunciados, e todos os motores podem ficar na sua própria máquina.
@@ -342,7 +344,7 @@ Evidência estática: o `dsh-plugin-doctor` K10–K13 informa `pass` em todas as
 
 | Superfície | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (adaptado em 2026-12-11: terceira cláusula peer + `engines.dsh` + `manifestVersion: 1`, e o workflow Compat mensal ancorado nessa linha); cadeia completa de portões verde em 2026-12-11 (réguas duplas de typecheck, 86 testes, build, self-contained, artifacts, pack). Linha npm de desenvolvimento/teste `0.2.3-alpha.4`, peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado em 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; pinos npm dev/test `0.3.0-rc.1`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Navegador | Web Speech + MediaRecorder (melhor no Chrome/Edge); motores de transcrição/TTS do host para o resto |
 

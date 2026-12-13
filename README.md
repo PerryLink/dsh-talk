@@ -343,7 +343,7 @@ profile patch 覆盖示例：
 
 | 方面 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-11 适配：peer 第三段 + `engines.dsh` + `manifestVersion: 1`，月度 Compat workflow 已锚定该线）；门禁链于 2026-12-11 全绿（双 typecheck 尺子、108 个测试、build、self-contained、artifacts、pack）。npm 开发/测试线 `0.2.3-alpha.4`，peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 已核验）。`engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`；npm dev/test 钉号 `0.3.0-rc.1`。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 浏览器 | Web Speech + MediaRecorder（Chrome/Edge 最佳）；其余场景用宿主侧转写/TTS 引擎 |
 

@@ -344,7 +344,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (adapted 2026-12-11: third peer clause + `engines.dsh` + `manifestVersion: 1`, and the monthly Compat workflow anchored to that line); full gate chain green on 2026-12-11 (dual typecheck rulers, 108 tests, build, self-contained, artifacts, pack). npm dev/test line `0.2.3-alpha.4`, peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verified 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; npm dev/test pins `0.3.0-rc.1`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Browser | Web Speech + MediaRecorder (Chrome/Edge best); host transcription/TTS engines for the rest |
 

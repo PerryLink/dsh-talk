@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Docs: the compatibility table now describes the DeepSeek Harness `dsh-v0.3.0-rc.1` line the header already verified on 2026-12-12 — `engines.dsh` = `>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`, npm dev/test pins `0.3.0-rc.1` — instead of the retired `dsh-v0.2.3-alpha.4` line. The Spanish, Portuguese and Hindi READMEs now state the current version like the Chinese and English ones. No code change.
+
 ## [0.3.39] - 2026-12-13
 
 ### Changed
