@@ -7,7 +7,7 @@
 
 # dsh-talk
 
-Current version `0.3.37`.
+Current version `0.3.38`.
 
 **Press the mic and speak; the reply is spoken back — and the moment you start talking, playback stops.**
 
@@ -152,9 +152,9 @@ browser                                host
 
 ### Examples
 
-![dsh-talk: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
+![dsh-talk: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the real surfaces; the settings tab and mic button are the UI entry points.
 
