@@ -27,7 +27,7 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
     /** Serve one cached utterance's audio; null when evicted. */
     audio: (utteranceId: string) => Promise<RemoteResult<TalkAudio | null>>
     /** Transcribe one base64 WAV with the configured local STT engine. */
-    transcribe: (audioData: string) => Promise<RemoteResult<TalkTranscript>>
+    transcribe: (audioData: string, signal?: AbortSignal) => Promise<RemoteResult<TalkTranscript>>
     /** Apply the settings panel's edits as an append-only profile patch operation. */
     applySettings: (settings: TalkSettingsInput) => Promise<RemoteResult<TalkSettingsResult>>
     /** Stop in-flight host synthesis (the user started talking). */
@@ -38,7 +38,7 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
   interface TypertRemoteMap {
     'talk/status': () => Promise<RemoteResult<TalkStatus>>
     'talk/audio': (utteranceId: string) => Promise<RemoteResult<TalkAudio | null>>
-    'talk/transcribe': (audioData: string) => Promise<RemoteResult<TalkTranscript>>
+    'talk/transcribe': (audioData: string, signal?: AbortSignal) => Promise<RemoteResult<TalkTranscript>>
     'talk/applySettings': (settings: TalkSettingsInput) => Promise<RemoteResult<TalkSettingsResult>>
     'talk/interrupt': () => Promise<RemoteResult<TalkInterruptResult>>
     'talk/latest': (sessionId: string) => Promise<RemoteResult<TalkLatest | null>>

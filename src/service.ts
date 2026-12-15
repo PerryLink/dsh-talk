@@ -496,7 +496,7 @@ export class TalkService extends TypertRemoteService {
    * @param audioData - base64 WAV bytes from the client.
    * @returns the recognized text.
    */
-  async transcribe(audioData: string): Promise<TalkTranscript> {
+  async transcribe(audioData: string, signal?: AbortSignal): Promise<TalkTranscript> {
     const engine = resolveSttEngine(this.resolved)
     if (engine === 'web') {
       throw new Error('dsh-talk: the web STT engine transcribes in the browser; configure funasr or whisper for host transcription')
@@ -509,9 +509,10 @@ export class TalkService extends TypertRemoteService {
     }
     if (wav.byteLength === 0) throw new Error('dsh-talk: audioData is empty')
     if (wav.byteLength > 16 * 1024 * 1024) throw new Error('dsh-talk: audio exceeds the 16 MiB cap')
+    const effectiveSignal = signal ?? new AbortController().signal
     const text = engine === 'whisper'
-      ? await transcribeWhisper(this.ctx.subprocess, this.resolved, wav, this.resolved.sttLanguage, new AbortController().signal)
-      : await transcribeFunasr(this.resolved, wav, new AbortController().signal)
+      ? await transcribeWhisper(this.ctx.subprocess, this.resolved, wav, this.resolved.sttLanguage, effectiveSignal)
+      : await transcribeFunasr(this.resolved, wav, effectiveSignal)
     return { text, engine, language: this.resolved.sttLanguage }
   }
 

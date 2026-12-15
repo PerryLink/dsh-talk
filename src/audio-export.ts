@@ -18,7 +18,7 @@
  * @module dsh-talk/audio-export
  */
 
-import { mkdir, readdir, stat, unlink, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, readdir, stat, unlink, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, normalize, sep } from 'node:path'
 import { sanitizeText } from './sanitize.ts'
@@ -186,10 +186,14 @@ export async function exportSynthesizedAudio(
   let file: string
   try {
     // 0o700 applies only to directories this call creates (POSIX; a no-op on
-    // Windows) — the spoken text is the user's own material.
+    // Windows) — the spoken text is the user's own material. Tighten an
+    // existing directory and the file itself too (an old/shared directory or
+    // umask must not leave spoken text world-readable).
     await mkdir(policy.dir, { recursive: true, mode: 0o700 })
+    await chmod(policy.dir, 0o700)
     file = join(policy.dir, name)
-    await writeFile(file, data)
+    await writeFile(file, data, { mode: 0o600 })
+    await chmod(file, 0o600)
   } catch (error) {
     return {
       audioExport: 'failed',

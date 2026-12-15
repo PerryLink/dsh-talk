@@ -7,8 +7,9 @@
  * @module dsh-talk/test/index.spec
  */
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mountHarness, makeAgent } from './harness.ts'
+import { TALK_TRANSCRIBE_DESCRIPTOR } from '../src/wire.ts'
 
 describe('apply — assembly', () => {
   it('registers the speak tool and the projection unit', async () => {
@@ -85,6 +86,24 @@ describe('apply — assembly', () => {
   it('applies defaults through the loader-style empty config', async () => {
     const harness = await mountHarness({})
     expect(harness.ctx.get('talk')).toBeDefined()
+  })
+
+  it('declares cancellation and forwards the caller signal to FunASR transcription', async () => {
+    expect(TALK_TRANSCRIBE_DESCRIPTOR.cancellation).toEqual({ parameter: 'signal' })
+    const harness = await mountHarness({ stt: { engine: 'funasr', funasr: { url: 'http://example.invalid/v1/audio/transcriptions' } } })
+    let seen: AbortSignal | undefined
+    vi.stubGlobal('fetch', vi.fn(async (_url: unknown, init?: RequestInit) => {
+      seen = init?.signal ?? undefined
+      throw new DOMException('aborted', 'AbortError')
+    }))
+    try {
+      const controller = new AbortController()
+      controller.abort()
+      await expect(harness.service.transcribe(Buffer.from('RIFF').toString('base64'), controller.signal)).rejects.toThrow(/funasr request failed/u)
+      expect(seen?.aborted).toBe(true)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 

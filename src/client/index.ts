@@ -98,8 +98,8 @@ export async function apply(ctx: Context): Promise<void> {
       unwrap<TalkStatus>(await talk.status(), 'status')
     const interrupt: TalkMicInjected['interrupt'] = async () =>
       unwrap<TalkInterruptResult>(await talk.interrupt(), 'interrupt')
-    const transcribe: TalkMicInjected['transcribe'] = async (audioData) =>
-      unwrap<TalkTranscript>(await talk.transcribe(audioData), 'transcribe')
+    const transcribe: TalkMicInjected['transcribe'] = async (audioData, signal) =>
+      unwrap<TalkTranscript>(await talk.transcribe(audioData, signal), 'transcribe')
     const audio: TalkMicInjected['audio'] = async (utteranceId) =>
       unwrap<TalkAudio | null>(await talk.audio(utteranceId), 'audio')
     const conversation = scope.get('conversation') as IConversation | undefined

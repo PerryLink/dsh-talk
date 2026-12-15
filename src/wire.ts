@@ -318,6 +318,7 @@ export const TALK_TRANSCRIBE_DESCRIPTOR = Object.freeze({
   namespace: 'talk',
   method: 'transcribe',
   invocation: Object.freeze({ kind: 'direct' }),
+  cancellation: Object.freeze({ parameter: 'signal' }),
   parameters: Object.freeze([Object.freeze({
     name: 'audioData',
     wire: 'audioData',

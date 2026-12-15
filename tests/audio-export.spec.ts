@@ -9,7 +9,7 @@
  */
 
 import { afterEach, describe, expect, it } from 'vitest'
-import { mkdtemp, mkdir, readFile, readdir, rm, utimes, writeFile } from 'node:fs/promises'
+import { chmod, mkdtemp, mkdir, readFile, readdir, rm, stat, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { renderSpeak } from '../src/tool.ts'
@@ -131,6 +131,18 @@ describe('exportSynthesizedAudio', () => {
     expect(outcome.audioExport).toBe('file')
     expect(outcome.audioPath).toBe(join(dir, exportFileName('edge-tts', new Date(), 'a1b2c3d4-0000')))
     expect(await readFile(outcome.audioPath!, 'utf8')).toBe('ID3-bytes')
+  })
+
+  it('tightens an existing export directory and the written file to private modes on POSIX', async () => {
+    if (process.platform === 'win32') return
+    const parent = await tempDir()
+    const dir = join(parent, 'shared')
+    await mkdir(dir, { recursive: true })
+    await chmod(dir, 0o755)
+    const outcome = await exportSynthesizedAudio({ ...policy, dir }, 'edge-tts', 'a1b2c3d4-0000', new TextEncoder().encode('ID3-bytes'))
+    expect(outcome.audioExport).toBe('file')
+    expect((await stat(dir)).mode & 0o777).toBe(0o700)
+    expect((await stat(outcome.audioPath!)).mode & 0o777).toBe(0o600)
   })
 
   it('reports disabled without touching the disk', async () => {

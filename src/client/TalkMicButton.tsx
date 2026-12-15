@@ -25,7 +25,7 @@ export interface TalkMicInjected {
   /** Stop in-flight host synthesis. */
   interrupt: () => Promise<TalkInterruptResult>
   /** Host transcription for the local STT engines. */
-  transcribe: (audioData: string) => Promise<TalkTranscript>
+  transcribe: (audioData: string, signal?: AbortSignal) => Promise<TalkTranscript>
   /** Serve one cached utterance's audio. */
   audio: (utteranceId: string) => Promise<TalkAudio | null>
   /** Write the transcription into the composer draft. */
