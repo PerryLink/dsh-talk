@@ -8,13 +8,13 @@
 
 # dsh-talk
 
-Versão atual `0.3.40`.
+Versão atual `0.3.41`.
 
 **Pressione o microfone e fale; a resposta é lida em voz alta — e no momento em que você começa a falar, a reprodução para.**
 
 O laço de sessão voice-first para o DeepSeek Harness: a fala vira texto do compositor, a ferramenta, `speak` lê as respostas, fim de turno, aprovações pendentes e erros são anunciados, e todos os motores podem ficar na sua própria máquina.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -325,7 +325,7 @@ Não há chamadas extras ao modelo. A transcrição acontece no navegador ou no 
 
 ## Interoperabilidade com outros plugins DSH
 
-Verificado contra **DSH `0.3.0-rc.1`** (o runtime para o qual este README é publicado) e o conjunto de plugins de muitas estrelas pesquisado em 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.4`** (o runtime para o qual este README é publicado) e o conjunto de plugins de muitas estrelas pesquisado em 2026-10-05.
 
 Este plugin **não interfere** com outros plugins, incluindo os de muitas estrelas amplamente instalados:
 
@@ -344,7 +344,7 @@ Evidência estática: o `dsh-plugin-doctor` K10–K13 informa `pass` em todas as
 
 | Superfície | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado em 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pinos npm dev/test `0.3.0-rc.1`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4` (verificado em 2026-12-18). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pinos npm dev/test `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Navegador | Web Speech + MediaRecorder (melhor no Chrome/Edge); motores de transcrição/TTS do host para o resto |
 

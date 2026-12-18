@@ -8,13 +8,13 @@
 
 # dsh-talk
 
-Versión actual `0.3.40`.
+Versión actual `0.3.41`.
 
 **Pulsa el micrófono y habla; la respuesta se lee en voz alta y, en cuanto empiezas a hablar, la reproducción se detiene.**
 
 El bucle de sesión voice-first para DeepSeek Harness: la voz se convierte en texto del compositor, la herramienta, `speak` lee las respuestas, los turnos completados, las aprobaciones pendientes y los errores se anuncian, y todos los motores pueden quedarse en tu propia máquina.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -325,7 +325,7 @@ No hay llamadas extra al modelo. La transcripción ocurre en el navegador o en e
 
 ## Interoperabilidad con otros plugins DSH
 
-Verificado contra **DSH `0.3.0-rc.1`** (el runtime para el que se publica este README) y el conjunto de plugins de muchas estrellas estudiado el 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.4`** (el runtime para el que se publica este README) y el conjunto de plugins de muchas estrellas estudiado el 2026-10-05.
 
 Este plugin **no interfiere** con otros plugins, incluidos los de muchas estrellas ampliamente instalados:
 
@@ -344,7 +344,7 @@ Evidencia estática: `dsh-plugin-doctor` K10–K13 informa `pass` en todas las c
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado el 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pines npm dev/test `0.3.0-rc.1`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4` (verificado el 2026-12-18). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pines npm dev/test `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Navegador | Web Speech + MediaRecorder (mejor en Chrome/Edge); motores de transcripción/TTS del host para el resto |
 

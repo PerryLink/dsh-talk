@@ -8,13 +8,13 @@
 
 # dsh-talk
 
-Current version `0.3.40`.
+Current version `0.3.41`.
 
 **Press the mic and speak; the reply is spoken back — and the moment you start talking, playback stops.**
 
 The voice-first session loop for DeepSeek Harness: speech becomes composer text, the, `speak` tool reads replies aloud, turn completion / pending approvals / errors are announced, and every engine can stay on your own machine.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -325,7 +325,7 @@ There are no extra model calls. Transcription happens in the browser or in the e
 
 ## Interoperability with other DSH plugins
 
-Verified against **DSH `0.3.0-rc.1`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
+Verified against **DSH `0.3.0-rc.4`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
 
 This plugin **does not interfere** with other plugins, including the widely installed high-star ones:
 
@@ -344,7 +344,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verified 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; npm dev/test pins `0.3.0-rc.1`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4` (verified 2026-12-18). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; npm dev/test pins `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Browser | Web Speech + MediaRecorder (Chrome/Edge best); host transcription/TTS engines for the rest |
 
