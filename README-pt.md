@@ -8,7 +8,7 @@
 
 # dsh-talk
 
-Versão atual `0.3.41`.
+Versão atual `0.3.42`.
 
 **Pressione o microfone e fale; a resposta é lida em voz alta — e no momento em que você começa a falar, a reprodução para.**
 
