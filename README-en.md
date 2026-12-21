@@ -148,7 +148,7 @@ browser                                host
 |---|---|---|
 | `speak` | tool | Speaks text aloud (browser/edge-tts/piper); per-call engine/voice overrides; canonical JSON outcome |
 | mic button | `conversation.input.left` slot | Record → transcribe → fill draft (or submit); speak-to-interrupt on press |
-| settings tab | `settings.plugins.tab` (id `talk`) | Engine/language/announcement switches; append-only save |
+| settings tab | `plugins.tab` (id `talk`) | Engine/language/announcement switches; append-only save |
 | `talk:*` | Typert Remote | `status`, `audio`, `transcribe`, `applySettings`, `interrupt` (host namespace) |
 
 ### Examples

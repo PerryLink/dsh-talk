@@ -152,7 +152,7 @@ browser                                host
 |---|---|---|
 | `speak` | herramienta | Lee texto en voz alta (browser/edge-tts/piper); permite sobrescribir motor/voz por llamada; resultado JSON canónico |
 | botón de micrófono | slot `conversation.input.left` | Grabar → transcribir → rellenar el borrador (o enviar); al pulsar, interrumpe la reproducción |
-| pestaña de ajustes | `settings.plugins.tab` (id `talk`) | Interruptores de motor/idioma/anuncios; guardado append-only |
+| pestaña de ajustes | `plugins.tab` (id `talk`) | Interruptores de motor/idioma/anuncios; guardado append-only |
 | `talk:*` | Typert Remote | `status`, `audio`, `transcribe`, `applySettings`, `interrupt` (espacio del host) |
 
 ### Ejemplos

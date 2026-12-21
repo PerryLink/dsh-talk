@@ -152,7 +152,7 @@ browser                                host
 |---|---|---|
 | `speak` | टूल | टेक्स्ट बोलकर सुनाता है (browser/edge-tts/piper); प्रति कॉल इंजन/वॉइस ओवरराइड; कैनोनिकल JSON परिणाम |
 | माइक बटन | `conversation.input.left` स्लॉट | रिकॉर्ड → ट्रांसक्राइब → ड्राफ़्ट भरें (या सबमिट); दबाने पर प्लेबैक रुकता है |
-| सेटिंग्स टैब | `settings.plugins.tab` (id `talk`) | इंजन/भाषा/घोषणा स्विच; append-only सेव |
+| सेटिंग्स टैब | `plugins.tab` (id `talk`) | इंजन/भाषा/घोषणा स्विच; append-only सेव |
 | `talk:*` | Typert Remote | `status`, `audio`, `transcribe`, `applySettings`, `interrupt` (होस्ट नेमस्पेस) |
 
 ### उदाहरण

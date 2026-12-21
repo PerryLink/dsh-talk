@@ -151,7 +151,7 @@ dsh plugin --profile <name> add dsh-talk
 |---|---|---|
 | `speak` | 工具 | 朗读文本（browser/edge-tts/piper）；支持单次引擎/音色覆盖；规范 JSON 结果 |
 | 麦克风按钮 | `conversation.input.left` 槽位 | 录音 → 转写 → 回填草稿（或提交）；按下即打断 |
-| 设置页签 | `settings.plugins.tab`（id `talk`） | 引擎/语言/播报开关；追加式保存 |
+| 设置页签 | `plugins.tab`（id `talk`） | 引擎/语言/播报开关；追加式保存 |
 | `talk:*` | Typert Remote | `status`、`audio`、`transcribe`、`applySettings`、`interrupt`（宿主命名空间） |
 
 ### 示例
