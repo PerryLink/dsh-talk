@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail
 # the profile load loudly. See README.md "Configuration" for the full table.
 - insert:
-    - id: talk
+    - id: perrylink-talk
       name: dsh-talk
       config:
         # Composer microphone button behavior.
