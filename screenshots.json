@@ -13,59 +13,5 @@
     "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3145",
     "selector": "[data-dsh-talk-settings]",
     "notes": "The Plugins page lists the plugin-contributed 'Talk' tab (id talk) next to Installed; opening it renders the settings form only after the talk/status Remote call returns. capture.json records the full assertion list."
-  },
-  {
-    "path": "docs/assets/dsh-talk-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-talk terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "real": false,
-    "illustrative": true,
-    "notes": "Synthetic animation rendered from real command output; it is not a screenshot. The hero PNG above is a real DSH Web UI screenshot."
-  },
-  {
-    "path": "docs/assets/dsh-talk-hero.png",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-talk hero",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-talk-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-talk banner (zh, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-talk-hero-zh-dark.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-talk banner (zh, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-talk-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-talk banner (en, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-talk-hero-en-dark.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-talk banner (en, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
   }
 ]

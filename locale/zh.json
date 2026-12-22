@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "语音对话",
-    "description": "DeepSeek Harness 的 voice-first 会话闭环：语音转写回填输入框、speak 工具让 agent 朗读回答，回合完成/待审批/出错都有语音播报；语音引擎可全部留在本机。"
+    "description": "DeepSeek Harness 的语音优先会话闭环：输入框麦克风支持浏览器与本地语音转写，speak 工具支持朗读回复，支持事件播报与开口即打断。",
+    "detail": "README.md"
   }
 }

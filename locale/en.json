@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Talk",
-    "description": "Press the mic and speak; the reply is spoken back — and the moment you start talking, playback stops."
+    "description": "Voice-first session loop for DeepSeek Harness: composer microphone with browser or local speech-to-text, speak tool for spoken replies, event announcements, and speak-to-interrupt.",
+    "detail": "README-en.md"
   }
 }

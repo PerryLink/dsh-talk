@@ -24,7 +24,7 @@ const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
 
 // Configuration-table keys: every backtick-quoted token in the first cell of
 // each row under the "## Configuration" / "## 配置" section (until the next
-// `## ` heading).
+// `## ` heading), skipping Markdown table header and separator rows.
 const configKeysOf = (text) => {
   const lines = text.split(/\r?\n/u)
   const start = lines.findIndex(line => /^##\s+(?:Configuration|配置)\s*$/u.test(line))
@@ -32,11 +32,15 @@ const configKeysOf = (text) => {
   const end = lines.findIndex((line, index) => index > start && /^##\s+/u.test(line))
   const section = lines.slice(start, end === -1 ? undefined : end)
   const keys = []
-  for (const line of section) {
+  const HEADER_CELLS = new Set(['Key', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段', 'Clave', 'Chave', 'कुंजी'])
+  for (let i = 0; i < section.length; i++) {
+    const line = section[i]
     if (!line.startsWith('|')) continue
+    const nextLine = section[i + 1] ?? ''
+    if (/^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u.test(nextLine)) continue
     const cells = line.split('|').map(cell => cell.trim())
     const key = cells[1]
-    if (key === undefined || key === '' || /^(Key|键|Clave|Chave|कुंजी)$/u.test(key) || /^-+$/u.test(key)) continue
+    if (key === undefined || key === '' || HEADER_CELLS.has(key) || /^[\s:-]+$/u.test(key)) continue
     const tokens = [...key.matchAll(/`([^`]+)`/gu)].map(match => match[1])
     if (tokens.length > 0) keys.push(...tokens)
     else keys.push(key)
@@ -50,7 +54,7 @@ if (source === undefined) process.exit(1)
 const expectedSections = sectionCount(source)
 const expectedKeys = configKeysOf(source)
 
-for (let index = 1; index < FILES.length; index++) {
+for (let index = 0; index < FILES.length; index++) {
   const file = FILES[index]
   const text = contents[index]
   if (text === undefined || text === '') continue
