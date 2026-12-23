@@ -24,11 +24,11 @@ export function installTalkStyles(): () => void {
       color: inherit;
     }
     [data-dsh-talk-mic]:hover {
-      background: rgba(127, 127, 127, 0.12);
+      background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.12));
     }
     [data-dsh-talk-mic][data-recording='true'] {
-      border-color: #d33;
-      color: #d33;
+      border-color: var(--dsw-alias-state-error-primary, #d33);
+      color: var(--dsw-alias-state-error-primary, #d33);
     }
     [data-dsh-talk-mic][data-disabled='true'] {
       opacity: 0.45;
@@ -50,6 +50,10 @@ export function installTalkStyles(): () => void {
     [data-dsh-talk-settings] input[type='text'] {
       padding: 4px 6px;
       font: inherit;
+      background: var(--dsw-alias-bg-layer-1, transparent);
+      color: var(--dsw-alias-label-primary, inherit);
+      border: 1px solid var(--dsw-alias-border-l3, rgba(127, 127, 127, 0.35));
+      border-radius: 6px;
     }
     [data-dsh-talk-settings] .row {
       display: flex;
