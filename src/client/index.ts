@@ -81,11 +81,11 @@ export async function apply(ctx: Context): Promise<void> {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-talk: dictionaries')
   ctx.effect(() => installTalkStyles(), 'dsh-talk: stylesheet')
 
-  // $mount registers the 'remote.talk' namespace service and owns its removal.
+  // $mount registers the 'remote:talk' namespace service and owns its removal.
   await ctx.remote.$mount(TALK_REMOTE)
 
   const slots = ctx.get('slots') as SlotsFace
-  ctx.inject(['remote.talk', 'conversation'], (scope) => {
+  ctx.inject(['remote:talk', 'conversation'], (scope) => {
     const talk = scope.remote.talk
     const t = scope.locale.bind(NS)
     const unwrap = <T>(result: RemoteResult<T>, method: string): T => {
