@@ -14,6 +14,7 @@ allowBuilds:
   '@deepseek-ai/dsh-subprocess-local': true
 
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - '@deepseek-ai/dsh-agent@0.1.2-alpha.3 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
   - '@deepseek-ai/dsh-api-remotes@0.1.2-alpha.3 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
   - '@deepseek-ai/dsh-attachment@0.1.2-alpha.3 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
