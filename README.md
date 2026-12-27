@@ -20,6 +20,11 @@ dsh plugin --profile web add dsh-talk
 > npm 累计下载量：**20,428**（2026-08-17 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-17:2026-12-21/dsh-talk)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
 
+
+### 装完后第一句试试
+
+> 使用 dsh-talk 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-talk` 为 DeepSeek Harness 构建完整的语音优先（voice-first）会话闭环：输入框旁增加麦克风录音与语音转文字（支持浏览器 Web Speech、FunASR HTTP 服务或本地 `whisper.cpp`），提供 `speak` 工具让模型朗读回复（支持浏览器语音、`edge-tts` 或本地 `piper`），并在回合完成、待审批、出错时提供可静音事件播报与开口即打断。
@@ -34,6 +39,11 @@ dsh plugin --profile web add dsh-talk
 
 2. 零配置即可启动：默认使用浏览器 Web Speech 转写与 `SpeechSynthesis` 朗读；如需完全离线，可在配置中指定 `whisper.cpp` 与 `piper` 模型路径。
 3. 重载 Web GUI 后，点击输入框左侧麦克风说话，或在会话中让模型调用 `speak` 工具朗读回复，也可在「插件 → Talk」标签页切换引擎与播报开关。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -81,7 +91,7 @@ dsh plugin --profile web add dsh-talk
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
 <!-- automd:compat -->
 
 ## 扩展与进阶

@@ -122,23 +122,35 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     }, 'dsh-talk: talk:speech projection')
   })
 
+  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
+  const trackSpeak = (promise: Promise<unknown>): void => {
+    const safe = promise.catch(() => {})
+    if (typeof fiber?.task === 'function') {
+      fiber.task(safe)
+    } else {
+      void safe
+    }
+  }
+
   // Consumer — the announcement listeners drive the talk service from host events.
   // Turn-completion announcement: idle after an observed running transition.
   const runningAgents = new Set<Agent>()
   ctx.on('agent/status', ({ agent, status }) => {
+    if (fiber?.signal?.aborted) return
     if (status === 'running') {
       runningAgents.add(agent)
       return
     }
     if (!runningAgents.delete(agent)) return
     if (!resolved.announceEnabled || !resolved.announceOnTurnEnd) return
-    void service.speak(resolved.messageTurnEnd, { reason: 'turn-end', session: agent.session })
+    trackSpeak(service.speak(resolved.messageTurnEnd, { reason: 'turn-end', session: agent.session }))
   })
 
   // Error announcement: emit-mode notification, fire-and-forget speech.
   ctx.on('agent/error', ({ agent }) => {
+    if (fiber?.signal?.aborted) return
     if (!resolved.announceEnabled || !resolved.announceOnError) return
-    void service.speak(resolved.messageError, { reason: 'error', session: agent.session })
+    trackSpeak(service.speak(resolved.messageError, { reason: 'error', session: agent.session }))
   })
 
   // Approval announcement: waterfall listener — always delegates with next()
@@ -146,10 +158,10 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // the ApprovalRequestEvent payload; the listener types it by inference.
   ctx.on('approval/request', (request, next) => {
     const outcome = next()
-    if (resolved.announceEnabled && resolved.announceOnApproval) {
+    if (!fiber?.signal?.aborted && resolved.announceEnabled && resolved.announceOnApproval) {
       const session = (request.agent as { session?: unknown }).session
       if (session !== undefined) {
-        void service.speak(resolved.messageApproval, { reason: 'approval', session: session as never }).catch(() => {})
+        trackSpeak(service.speak(resolved.messageApproval, { reason: 'approval', session: session as never }))
       }
     }
     return outcome
