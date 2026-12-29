@@ -95,7 +95,8 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // never an effect — and `applySettings` is only reachable through the service
   // this same fiber owns, so the borrowed scope cannot dangle after
   // unload/reload.
-  if (ctx.fiber.uid === null) return
+  const fiber = ctx.fiber as { isLive?: boolean; uid?: number | null; signal?: AbortSignal }
+  if ((typeof fiber.isLive === 'boolean' ? !fiber.isLive : fiber.uid === null) || fiber.signal?.aborted) return
   const service = ctx.get('talk') as TalkService
 
   ctx.effect(() => ctx.tools.register(speakTool(service, resolved.maxSpeakChars)), 'dsh-talk: speak tool')
