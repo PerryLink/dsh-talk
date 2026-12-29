@@ -95,7 +95,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // never an effect — and `applySettings` is only reachable through the service
   // this same fiber owns, so the borrowed scope cannot dangle after
   // unload/reload.
-  const fiber = ctx.fiber as { isLive?: boolean; uid?: number | null; signal?: AbortSignal }
+  const fiber = ctx.fiber as { isLive?: boolean; uid?: number | null; signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> }
   if ((typeof fiber.isLive === 'boolean' ? !fiber.isLive : fiber.uid === null) || fiber.signal?.aborted) return
   const service = ctx.get('talk') as TalkService
 
@@ -123,7 +123,6 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     }, 'dsh-talk: talk:speech projection')
   })
 
-  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
   const trackSpeak = (promise: Promise<unknown>): void => {
     const safe = promise.catch(() => {})
     if (typeof fiber?.task === 'function') {
