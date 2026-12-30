@@ -77,6 +77,8 @@ export type { TalkSpeechProjection, TalkSpeechProjectionState } from './projecti
  * @param config - raw loader config; defaults applied through {@link resolveConfig}.
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
+  const fiber = ctx.fiber as { isDisposed?: boolean; isLive?: boolean; uid?: number | null; signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } | undefined
+  if (fiber?.isDisposed || (typeof fiber?.isLive === 'boolean' ? !fiber.isLive : fiber?.uid === null) || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
 
   // Service Provider — registration: mount the talk service and register the speak tool.
@@ -95,8 +97,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // never an effect — and `applySettings` is only reachable through the service
   // this same fiber owns, so the borrowed scope cannot dangle after
   // unload/reload.
-  const fiber = ctx.fiber as { isLive?: boolean; uid?: number | null; signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> }
-  if ((typeof fiber.isLive === 'boolean' ? !fiber.isLive : fiber.uid === null) || fiber.signal?.aborted) return
+  if (fiber?.isDisposed || (typeof fiber?.isLive === 'boolean' ? !fiber.isLive : fiber?.uid === null) || fiber?.signal?.aborted) return
   const service = ctx.get('talk') as TalkService
 
   ctx.effect(() => ctx.tools.register(speakTool(service, resolved.maxSpeakChars)), 'dsh-talk: speak tool')
@@ -107,6 +108,8 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // (not a bare disposer) releases it; hand the effect a disposer that awaits
   // the handle, so unload still releases the unit.
   ctx.inject(['sessionProjections'], (projectionCtx) => {
+    const projFiber = (projectionCtx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (fiber?.isDisposed || fiber?.signal?.aborted || projFiber?.isDisposed || projFiber?.signal?.aborted) return
     projectionCtx.effect(async () => {
       const handle = await projectionCtx.sessionProjections.register<'talk:speech', ReturnType<typeof initTalkSpeechProjection>>({
         key: 'talk:speech',
@@ -136,7 +139,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // Turn-completion announcement: idle after an observed running transition.
   const runningAgents = new Set<Agent>()
   ctx.on('agent/status', ({ agent, status }) => {
-    if (fiber?.signal?.aborted) return
+    if (fiber?.isDisposed || fiber?.signal?.aborted) return
     if (status === 'running') {
       runningAgents.add(agent)
       return
@@ -148,7 +151,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
 
   // Error announcement: emit-mode notification, fire-and-forget speech.
   ctx.on('agent/error', ({ agent }) => {
-    if (fiber?.signal?.aborted) return
+    if (fiber?.isDisposed || fiber?.signal?.aborted) return
     if (!resolved.announceEnabled || !resolved.announceOnError) return
     trackSpeak(service.speak(resolved.messageError, { reason: 'error', session: agent.session }))
   })
@@ -158,7 +161,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // the ApprovalRequestEvent payload; the listener types it by inference.
   ctx.on('approval/request', (request, next) => {
     const outcome = next()
-    if (!fiber?.signal?.aborted && resolved.announceEnabled && resolved.announceOnApproval) {
+    if (!fiber?.isDisposed && !fiber?.signal?.aborted && resolved.announceEnabled && resolved.announceOnApproval) {
       const session = (request.agent as { session?: unknown }).session
       if (session !== undefined) {
         trackSpeak(service.speak(resolved.messageApproval, { reason: 'approval', session: session as never }))

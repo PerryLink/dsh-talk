@@ -78,14 +78,19 @@ interface SlotsFace {
  * @param ctx - client root context.
  */
 export async function apply(ctx: Context): Promise<void> {
+  const parentFiber = (ctx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (parentFiber?.isDisposed || parentFiber?.signal?.aborted) return
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-talk: dictionaries')
   ctx.effect(() => installTalkStyles(), 'dsh-talk: stylesheet')
 
   // $mount registers the 'remote:talk' namespace service and owns its removal.
   await ctx.remote.$mount(TALK_REMOTE)
+  if (parentFiber?.isDisposed || parentFiber?.signal?.aborted) return
 
   const slots = ctx.get('slots') as SlotsFace
   ctx.inject(['remote:talk', 'conversation'], (scope) => {
+    const scopeFiber = (scope as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || scopeFiber?.isDisposed || scopeFiber?.signal?.aborted) return
     const talk = scope.remote.talk
     const t = scope.locale.bind(NS)
     const unwrap = <T>(result: RemoteResult<T>, method: string): T => {

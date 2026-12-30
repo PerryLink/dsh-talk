@@ -252,15 +252,28 @@ export async function transcribeFunasr(resolved: ResolvedConfig, wav: Uint8Array
   const form = new FormData()
   form.append('file', new Blob([wav as BlobPart], { type: 'audio/wav' }), 'speech.wav')
   if (resolved.funasrModel !== null) form.append('model', resolved.funasrModel)
+  const timeoutSignal = AbortSignal.timeout(FUNASR_TIMEOUT_MS)
+  const scoped = new AbortController()
+  const onCallerAbort = () => scoped.abort(signal.reason)
+  const onTimeoutAbort = () => scoped.abort(timeoutSignal.reason)
+  if (signal.aborted) scoped.abort(signal.reason)
+  else if (timeoutSignal.aborted) scoped.abort(timeoutSignal.reason)
+  else {
+    signal.addEventListener('abort', onCallerAbort, { once: true })
+    timeoutSignal.addEventListener('abort', onTimeoutAbort, { once: true })
+  }
   let response: Response
   try {
     response = await fetch(url, {
       method: 'POST',
       body: form,
-      signal: AbortSignal.any([signal, AbortSignal.timeout(FUNASR_TIMEOUT_MS)]),
+      signal: scoped.signal,
     })
   } catch (error) {
     throw new EngineFailure(`funasr request failed: ${sanitizeText(error instanceof Error ? error.message : String(error))}`, signal.aborted)
+  } finally {
+    signal.removeEventListener('abort', onCallerAbort)
+    timeoutSignal.removeEventListener('abort', onTimeoutAbort)
   }
   if (!response.ok) {
     const body = sanitizeText(await response.text().catch(() => ''), 500)

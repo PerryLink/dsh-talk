@@ -237,7 +237,13 @@ export class TalkService extends TypertRemoteService {
     const localEngine = engine // edge-tts | piper
     const controller = new AbortController()
     this.activeSyntheses.set(utteranceId, controller)
-    const signal = options.signal === undefined ? controller.signal : AbortSignal.any([controller.signal, options.signal])
+    const callerSignal = options.signal
+    const onCallerAbort = callerSignal ? () => controller.abort(callerSignal.reason) : undefined
+    if (callerSignal && onCallerAbort) {
+      if (callerSignal.aborted) controller.abort(callerSignal.reason)
+      else callerSignal.addEventListener('abort', onCallerAbort, { once: true })
+    }
+    const signal = controller.signal
     const startedAt = Date.now()
     try {
       const result = await synthesize(this.ctx.subprocess, this.resolved, localEngine, spoken, signal)
@@ -267,6 +273,7 @@ export class TalkService extends TypertRemoteService {
       this.recordSpeechEvent(options.session, this.speechEvent(utteranceId, { engine: localEngine }, spoken, 0, options.reason, failure.message))
       return { spoken: false, engine: localEngine, audioBytes: 0, error: failure.message, utteranceId }
     } finally {
+      if (callerSignal && onCallerAbort) callerSignal.removeEventListener('abort', onCallerAbort)
       this.activeSyntheses.delete(utteranceId)
     }
   }
