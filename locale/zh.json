@@ -2,6 +2,6 @@
   "meta": {
     "title": "语音对话",
     "description": "DeepSeek Harness 的语音优先会话闭环：输入框麦克风支持浏览器与本地语音转写，speak 工具支持朗读回复，支持事件播报与开口即打断。",
-    "detail": "README.md"
+    "detail": "docs/MARKET-zh.md"
   }
 }

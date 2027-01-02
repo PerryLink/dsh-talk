@@ -2,6 +2,6 @@
   "meta": {
     "title": "Talk",
     "description": "Voice-first session loop for DeepSeek Harness: composer microphone with browser or local speech-to-text, speak tool for spoken replies, event announcements, and speak-to-interrupt.",
-    "detail": "README-en.md"
+    "detail": "docs/MARKET-en.md"
   }
 }
